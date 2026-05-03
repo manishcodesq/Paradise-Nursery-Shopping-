@@ -1,21 +1,25 @@
 function CartItem({ cart, setCart, setPage }) {
 
   const increaseQty = (index) => {
-    const updated = [...cart];
-    updated[index].qty += 1;
-    setCart(updated);
+    setCart(prevCart =>
+      prevCart.map((item, i) =>
+        i === index ? { ...item, qty: item.qty + 1 } : item
+      )
+    );
   };
 
   const decreaseQty = (index) => {
-    const updated = [...cart];
-    if (updated[index].qty > 1) {
-      updated[index].qty -= 1;
-      setCart(updated);
-    }
+    setCart(prevCart =>
+      prevCart.map((item, i) =>
+        i === index && item.qty > 1
+          ? { ...item, qty: item.qty - 1 }
+          : item
+      )
+    );
   };
 
   const removeItem = (index) => {
-    setCart(cart.filter((_, i) => i !== index));
+    setCart(prevCart => prevCart.filter((_, i) => i !== index));
   };
 
   const totalAmount = cart.reduce(
@@ -29,24 +33,28 @@ function CartItem({ cart, setCart, setPage }) {
       <h3>Total: ₹{totalAmount}</h3>
 
       {cart.map((item, index) => (
-        <div key={index}>
+        <div key={item.id || index}>
           <h4>{item.name}</h4>
           <p>₹{item.price}</p>
           <p>Total: ₹{item.price * item.qty}</p>
 
           <button onClick={() => increaseQty(index)}>+</button>
-          {item.qty}
+          <span style={{ margin: "0 10px" }}>{item.qty}</span>
           <button onClick={() => decreaseQty(index)}>-</button>
 
           <button onClick={() => removeItem(index)}>Delete</button>
         </div>
       ))}
 
-      <button onClick={() => alert("Coming Soon")}>Checkout</button>
+      <br />
 
-<button onClick={() => setPage("plants")}>
-  Continue Shopping
-</button>
+      <button onClick={() => alert("Coming Soon")}>
+        Checkout
+      </button>
+
+      <button onClick={() => setPage("plants")}>
+        Continue Shopping
+      </button>
     </div>
   );
 }
