@@ -1,0 +1,29 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-image: url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Overlay for readability */
+.container {
+  background-color: rgba(0, 0, 0, 0.6);
+  min-height: 100vh;
+  padding: 20px;
+  color: white;
+}
+
+/* Navbar */
+nav {
+  background: #2e7d32;
+  padding: 10px;
+  color: white;
+}
+
+/* Buttons */
+button {
+  margin: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
