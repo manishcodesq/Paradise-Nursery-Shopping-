@@ -11,7 +11,7 @@ This project focuses on delivering a smooth user experience with a clean UI and 
 ## 🛠️ Tech Stack
 
 * Frontend: HTML, CSS, JavaScript
-* Backend: [Node.js / Express / None - update accordingly]
+* Backend: [Node.js and Express ]
 * Tools: Git, GitHub, VS Code
 
 ---
