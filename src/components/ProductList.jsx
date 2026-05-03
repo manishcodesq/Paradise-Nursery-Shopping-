@@ -1,6 +1,10 @@
-import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { addToCart } from "../redux/cartSlice"; // adjust path if needed
 
-function ProductList({ addToCart }) {
+function ProductList() {
+
+  const dispatch = useDispatch();
+  const cart = useSelector((state) => state.cart);
 
   const plants = [
     { id: 1, name: "Aloe Vera", price: 10, category: "Indoor", image: "https://via.placeholder.com/100" },
@@ -26,11 +30,13 @@ function ProductList({ addToCart }) {
   ];
 
   const categories = ["Indoor", "Outdoor", "Succulent"];
-  const [added, setAdded] = useState([]);
 
   const handleAdd = (plant) => {
-    addToCart(plant);
-    setAdded([...added, plant.id]);
+    dispatch(addToCart(plant));
+  };
+
+  const isInCart = (id) => {
+    return cart.some((item) => item.id === id);
   };
 
   return (
@@ -51,9 +57,9 @@ function ProductList({ addToCart }) {
 
                 <button
                   onClick={() => handleAdd(plant)}
-                  disabled={added.includes(plant.id)}
+                  disabled={isInCart(plant.id)}
                 >
-                  {added.includes(plant.id) ? "Added" : "Add to Cart"}
+                  {isInCart(plant.id) ? "Added" : "Add to Cart"}
                 </button>
               </div>
             ))}
